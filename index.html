@@ -1,5 +1,70 @@
 
 <!DOCTYPE html>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const dialog = document.getElementById("videoDialog");
+  const player = dialog.querySelector(".player");
+
+  player.style.padding = "0";
+  player.style.overflow = "hidden";
+
+  player.innerHTML = `
+    <video id="mediaPlayer"
+      controls
+      playsinline
+      preload="metadata"
+      style="width:100%;height:100%;background:#000;"
+      class="hidden">
+    </video>
+
+    <div id="videoMessage"
+      style="padding:20px;color:#ffd36a;">
+      Video coming soon
+    </div>
+  `;
+
+  const media = document.getElementById("mediaPlayer");
+  const message = document.getElementById("videoMessage");
+
+  const originalOpenVideo = window.openVideo;
+
+  window.openVideo = function(index) {
+
+    media.pause();
+    media.removeAttribute("src");
+    media.load();
+
+    const video = videos[index];
+
+    if (video.src) {
+      media.src = video.src;
+      media.classList.remove("hidden");
+      message.classList.add("hidden");
+    } else {
+      media.classList.add("hidden");
+      message.classList.remove("hidden");
+      message.textContent = "Video coming soon";
+    }
+
+    originalOpenVideo(index);
+  };
+
+  media.addEventListener("error", function () {
+    if (!media.hasAttribute("src")) return;
+    media.classList.add("hidden");
+    message.classList.remove("hidden");
+    message.textContent = "Video temporarily unavailable.";
+  });
+
+  dialog.addEventListener("close", function () {
+    media.pause();
+  });
+
+});
+</script>
+
 <html lang="en">
 <head>
 <meta charset="UTF-8">
