@@ -259,6 +259,181 @@ footer {
   color: #647080;
 }
 </style>
+  
+<style>
+:root {
+  --navy: #030910;
+  --gold: #ffd36a;
+  --background: #071525;
+  --white: #dce8f5;
+  --text: #dce8f5;
+}
+
+body {
+  background: #071525;
+  color: #dce8f5;
+}
+
+header {
+  background: linear-gradient(
+    145deg, #030910, #10243d
+  );
+  border-bottom: 2px solid #ffd36a;
+}
+
+.brand {
+  justify-content: center;
+  gap: 12px;
+}
+
+.brand h1 {
+  color: #ffd36a;
+  font-size: 21px;
+}
+
+.logo {
+  width: 85px;
+  height: 85px;
+  object-fit: contain;
+}
+
+.tagline {
+  color: #dce8f5;
+}
+
+body {
+  padding-top: 170px;
+}
+
+.search input {
+  background: #10243d;
+  color: #ffffff;
+  border: 1px solid #687d96;
+}
+
+.search input::placeholder {
+  color: #aabbd0;
+}
+
+.gold-button {
+  background: linear-gradient(
+    135deg, #ffe49b, #c58b29
+  );
+  color: #030910;
+}
+
+.categories {
+  top: 158px;
+  background: #071525;
+}
+
+.categories button {
+  background: #10243d;
+  color: #dce8f5;
+  border: 1px solid #344c68;
+}
+
+.categories button.active {
+  background: #ffd36a;
+  color: #030910;
+}
+
+.hero {
+  background: linear-gradient(
+    145deg, #10243d, #030910
+  );
+  border: 1px solid #ffd36a;
+  color: #dce8f5;
+}
+
+.hero h2 {
+  color: #ffd36a;
+}
+
+.video-card,
+.panel {
+  background: #10243d;
+  color: #dce8f5;
+  border: 1px solid #344c68;
+}
+
+.thumbnail {
+  background: linear-gradient(
+    145deg, #030910, #203b58
+  );
+  color: #ffd36a;
+}
+
+.video-info h3 {
+  color: #ffd36a;
+}
+
+.video-info p {
+  color: #aabbd0;
+}
+
+.bottom-nav {
+  background: #030910;
+  border-top: 2px solid #ffd36a;
+}
+
+.bottom-nav button {
+  color: #dce8f5;
+}
+
+.nav-icon {
+  color: #ffd36a;
+}
+
+dialog {
+  background: #10243d;
+  color: #dce8f5;
+}
+
+button:not(.gold-button) {
+  color: #dce8f5;
+  background-color: #203b58;
+}
+
+.categories button.active {
+  color: #030910;
+  background: #ffd36a;
+}
+
+.bottom-nav button {
+  background: transparent;
+}
+
+footer {
+  color: #aabbd0;
+}
+</style>
+
+<script>
+document.addEventListener(
+  "DOMContentLoaded", function () {
+    const logo = document.querySelector(".logo");
+    if (logo) {
+      logo.style.display = "block";
+      logo.src = "bereans-logo.png";
+    }
+
+    const header = document.querySelector("header");
+    const categories =
+      document.getElementById("categories");
+
+    function adjustHeader() {
+      const height = header.offsetHeight;
+      document.body.style.paddingTop = height + "px";
+      categories.style.top = height + "px";
+    }
+
+    new ResizeObserver(adjustHeader).observe(header);
+    adjustHeader();
+  }
+);
+</script>
+
 </head>
 
 <body>
