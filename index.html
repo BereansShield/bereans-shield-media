@@ -1,1 +1,694 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bereans Shield Media</title>
+
+<style>
+:root {
+  --navy: #142235;
+  --gold: #d4b478;
+  --background: #f5f3ee;
+  --white: #ffffff;
+  --text: #142235;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: var(--background);
+  color: var(--text);
+  padding-top: 145px;
+  padding-bottom: 90px;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: var(--navy);
+  color: var(--gold);
+  z-index: 1000;
+  padding: 12px 15px;
+  box-shadow: 0 3px 10px #0003;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.brand h1 {
+  font-size: 21px;
+  margin: 0;
+}
+
+.tagline {
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 5px;
+}
+
+.search {
+  display: flex;
+  margin-top: 12px;
+  gap: 6px;
+}
+
+.search input {
+  flex: 1;
+  min-width: 0;
+  padding: 11px;
+  border: none;
+  border-radius: 7px;
+  font-size: 16px;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 7px;
+  padding: 10px 15px;
+  font-weight: bold;
+}
+
+.gold-button {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.categories {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 10px 15px;
+  position: sticky;
+  top: 119px;
+  background: var(--background);
+  z-index: 900;
+}
+
+.categories button {
+  white-space: nowrap;
+  background: white;
+  color: var(--navy);
+}
+
+.categories button.active {
+  background: var(--navy);
+  color: var(--gold);
+}
+
+main {
+  max-width: 1400px;
+  margin: auto;
+  padding: 15px;
+}
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 28px 20px;
+  border-radius: 12px;
+  text-align: center;
+  border: 2px solid var(--gold);
+}
+
+.hero h2 {
+  color: var(--gold);
+  margin-top: 0;
+}
+
+.hero p {
+  line-height: 1.6;
+}
+
+.scripture {
+  font-style: italic;
+  font-family: Georgia, serif;
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns:
+    repeat(auto-fit, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.video-card {
+  background: white;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px #0002;
+  cursor: pointer;
+}
+
+.thumbnail {
+  aspect-ratio: 16 / 9;
+  background: linear-gradient(
+    135deg, #142235, #40546b
+  );
+  color: var(--gold);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+}
+
+.thumbnail span {
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.video-info {
+  padding: 15px;
+}
+
+.video-info h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+}
+
+.video-info p {
+  margin: 5px 0;
+  color: #647080;
+  font-size: 13px;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background: var(--navy);
+  display: flex;
+  justify-content: space-around;
+  padding: 10px 0;
+  z-index: 1000;
+  border-top: 2px solid var(--gold);
+}
+
+.bottom-nav button {
+  background: transparent;
+  color: var(--gold);
+  padding: 5px;
+  font-size: 11px;
+}
+
+.nav-icon {
+  display: block;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.panel {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none !important;
+}
+
+dialog {
+  width: 92%;
+  max-width: 700px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  padding: 20px;
+  color: var(--navy);
+}
+
+dialog::backdrop {
+  background: #000b;
+}
+
+.player {
+  aspect-ratio: 16 / 9;
+  background: #101010;
+  color: white;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  font-size: 12px;
+  color: #647080;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand">
+    <img class="logo" src="logo.png"
+      alt="Bereans Shield"
+      onerror="this.style.display='none'">
+    <div>
+      <h1>Bereans Shield Media</h1>
+      <div class="tagline">
+        FAITH • TRUTH • PROTECTION
+      </div>
+    </div>
+  </div>
+
+  <div class="search">
+    <input id="searchInput"
+      type="search"
+      placeholder="Search Christian videos..."
+      oninput="searchVideos()">
+    <button class="gold-button"
+      onclick="searchVideos()">Search</button>
+  </div>
+</header>
+
+<div class="categories" id="categories">
+  <button class="active"
+    onclick="filterVideos('All',this)">All</button>
+  <button onclick="filterVideos('Sermons',this)">
+    Sermons</button>
+  <button onclick="filterVideos('Hymns',this)">
+    Hymns</button>
+  <button onclick="filterVideos('Bible Study',this)">
+    Bible Study</button>
+  <button onclick="filterVideos('Testimonies',this)">
+    Testimonies</button>
+  <button onclick="filterVideos('Missions',this)">
+    Missions</button>
+  <button onclick="filterVideos('Children',this)">
+    Children</button>
+  <button onclick="filterVideos('Films',this)">
+    Films</button>
+</div>
+
+<main>
+
+<section id="homePage">
+
+  <div class="hero" id="hero">
+    <h2>Watch with Discernment</h2>
+    <p>A Christian media platform dedicated
+      to faith, truth and biblical teaching.</p>
+    <p class="scripture">
+      "Prove all things; hold fast that which
+      is good."
+    </p>
+    <p>1 Thessalonians 5:21 KJV</p>
+  </div>
+
+  <h2>Featured Media</h2>
+
+  <div id="videoGrid" class="video-grid"></div>
+
+</section>
+
+<section id="channelsPage" class="hidden">
+  <h2>Ministry Channels</h2>
+  <div class="panel">
+    <h3>Bereans Shield Studios</h3>
+    <p>Original Christian films and
+      biblical productions.</p>
+  </div>
+  <div class="panel">
+    <h3>Independent Baptist Ministries</h3>
+    <p>Approved preaching and teaching.</p>
+  </div>
+  <div class="panel">
+    <h3>Hymns of the Faith</h3>
+    <p>Traditional hymns and sacred music.</p>
+  </div>
+  <p>Channel subscriptions are coming soon.</p>
+</section>
+
+<section id="libraryPage" class="hidden">
+  <h2>My Library</h2>
+  <div class="panel">
+    <h3>Watch Later</h3>
+    <div id="savedVideos"></div>
+  </div>
+</section>
+
+<section id="accountPage" class="hidden">
+  <h2>My Account</h2>
+
+  <div class="panel">
+    <h3>Public Visitors</h3>
+    <p>Everyone is welcome to watch
+      approved ministry content.</p>
+  </div>
+
+  <div class="panel">
+    <h3>Verified Church Members</h3>
+    <p>Verified members will be able to
+      comment, create channels and submit
+      videos for approval.</p>
+    <button class="gold-button"
+      onclick="alert('Shared account service coming soon.')">
+      Sign In or Register
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>Creator Studio</h3>
+    <p>Upload videos for doctrinal and
+      content review.</p>
+    <button disabled>
+      Membership Verification Required
+    </button>
+  </div>
+
+  <div class="panel">
+    <h3>Bereans Shield Entertainment</h3>
+    <p>Approved Christian entertainment.</p>
+    <strong>$7.99 per month</strong>
+    <p>Coming soon.</p>
+  </div>
+</section>
+
+<section id="aboutPage" class="hidden">
+  <h2>About Us</h2>
+  <div class="panel">
+    <h3>Our Mission</h3>
+    <p>Bereans Shield Media provides
+      Christian media consistent with
+      Independent Fundamental Baptist
+      biblical standards.</p>
+
+    <h3>Scriptural Foundation</h3>
+    <p>King James Version Bible.</p>
+
+    <h3>Content Standards</h3>
+    <p>All submitted videos must receive
+      approval before public publication.
+      Content must comply with doctrinal,
+      safety and copyright requirements.</p>
+
+    <h3>Administration</h3>
+    <p>Authorized administrators will
+      review submissions before publication.</p>
+  </div>
+</section>
+
+<footer>
+  Bereans Shield Media • Version 1.0
+  <p>Faith • Truth • Protection</p>
+  <button onclick="showPage('aboutPage')">
+    About Us
+  </button>
+</footer>
+
+</main>
+
+<nav class="bottom-nav">
+  <button onclick="showPage('homePage')">
+    <span class="nav-icon">⌂</span>Home
+  </button>
+
+  <button onclick="showPage('homePage');
+    document.getElementById('searchInput').focus()">
+    <span class="nav-icon">⌕</span>Explore
+  </button>
+
+  <button onclick="showPage('channelsPage')">
+    <span class="nav-icon">▣</span>Channels
+  </button>
+
+  <button onclick="showPage('libraryPage')">
+    <span class="nav-icon">▤</span>Library
+  </button>
+
+  <button onclick="showPage('accountPage')">
+    <span class="nav-icon">♙</span>Account
+  </button>
+</nav>
+
+<dialog id="videoDialog">
+  <div class="player">
+    Video coming soon
+  </div>
+  <h2 id="playerTitle"></h2>
+  <p id="playerChannel"></p>
+  <p>This is a preview listing.
+    No video has been published yet.</p>
+
+  <button class="gold-button"
+    onclick="saveVideo()">Watch Later</button>
+
+  <button onclick="alert('Comments require verified church membership.')">
+    Comments
+  </button>
+
+  <button onclick="document.getElementById('videoDialog').close()">
+    Close
+  </button>
+</dialog>
+
+<script>
+const videos = [
+  {
+    title: "Preaching the Word",
+    category: "Sermons",
+    channel: "Independent Baptist Ministries",
+    icon: "✝"
+  },
+  {
+    title: "Amazing Grace",
+    category: "Hymns",
+    channel: "Hymns of the Faith",
+    icon: "♫"
+  },
+  {
+    title: "Understanding the Gospel of John",
+    category: "Bible Study",
+    channel: "Bereans Shield Bible Study",
+    icon: "📖"
+  },
+  {
+    title: "The Prodigal Son",
+    category: "Films",
+    channel: "Bereans Shield Studios",
+    icon: "▶"
+  },
+  {
+    title: "A Testimony of God's Grace",
+    category: "Testimonies",
+    channel: "Christian Testimonies",
+    icon: "✝"
+  },
+  {
+    title: "The Great Commission",
+    category: "Missions",
+    channel: "Missionary Ministries",
+    icon: "🌎"
+  },
+  {
+    title: "David and Goliath",
+    category: "Children",
+    channel: "Children's Bible Lessons",
+    icon: "📖"
+  },
+  {
+    title: "How Great Thou Art",
+    category: "Hymns",
+    channel: "Hymns of the Faith",
+    icon: "♫"
+  }
+];
+
+let selectedCategory = "All";
+let currentVideo = null;
+
+function renderVideos() {
+  const search = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
+
+  const grid = document
+    .getElementById("videoGrid");
+
+  grid.innerHTML = "";
+
+  videos.forEach((video,index) => {
+    const matchesCategory =
+      selectedCategory === "All" ||
+      video.category === selectedCategory;
+
+    const matchesSearch =
+      (video.title + " " +
+       video.channel + " " +
+       video.category)
+      .toLowerCase().includes(search);
+
+    if (!matchesCategory || !matchesSearch)
+      return;
+
+    const card = document.createElement("div");
+    card.className = "video-card";
+
+    card.innerHTML = `
+      <div class="thumbnail">
+        ${video.icon}
+        <span>Coming Soon</span>
+      </div>
+      <div class="video-info">
+        <h3>${video.title}</h3>
+        <p>${video.channel}</p>
+        <p>${video.category} • Preview</p>
+      </div>
+    `;
+
+    card.onclick = () => openVideo(index);
+    grid.appendChild(card);
+  });
+
+  if (!grid.children.length) {
+    grid.textContent = "No matching videos.";
+  }
+}
+
+function filterVideos(category,button) {
+  selectedCategory = category;
+
+  document.querySelectorAll(".categories button")
+    .forEach(b => b.classList.remove("active"));
+
+  button.classList.add("active");
+  showPage("homePage");
+  renderVideos();
+}
+
+function searchVideos() {
+  showPage("homePage");
+  renderVideos();
+}
+
+function showPage(page) {
+  document.querySelectorAll("main section")
+    .forEach(section =>
+      section.classList.add("hidden"));
+
+  document.getElementById(page)
+    .classList.remove("hidden");
+
+  document.getElementById("categories")
+    .classList.toggle("hidden",
+      page !== "homePage");
+
+  if (page === "libraryPage")
+    renderLibrary();
+
+  window.scrollTo(0,0);
+}
+
+function openVideo(index) {
+  currentVideo = index;
+
+  document.getElementById("playerTitle")
+    .textContent = videos[index].title;
+
+  document.getElementById("playerChannel")
+    .textContent = videos[index].channel;
+
+  document.getElementById("videoDialog")
+    .showModal();
+}
+
+function getSaved() {
+  try {
+    return JSON.parse(
+      localStorage.getItem("bereansWatchLater")
+      || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+function saveVideo() {
+  if (currentVideo === null) return;
+
+  const saved = getSaved();
+
+  if (!saved.includes(currentVideo)) {
+    saved.push(currentVideo);
+
+    localStorage.setItem(
+      "bereansWatchLater",
+      JSON.stringify(saved)
+    );
+  }
+
+  alert("Saved to Watch Later.");
+}
+
+function renderLibrary() {
+  const container =
+    document.getElementById("savedVideos");
+
+  container.innerHTML = "";
+
+  const saved = getSaved();
+
+  if (!saved.length) {
+    container.textContent =
+      "Your Watch Later list is empty.";
+    return;
+  }
+
+  saved.forEach(index => {
+    if (!videos[index]) return;
+
+    const row = document.createElement("div");
+    const button = document.createElement("button");
+
+    button.textContent = videos[index].title;
+    button.onclick = () => openVideo(index);
+
+    const remove = document.createElement("button");
+    remove.textContent = "Remove";
+
+    remove.onclick = () => {
+      localStorage.setItem(
+        "bereansWatchLater",
+        JSON.stringify(
+          getSaved().filter(i => i !== index)
+        )
+      );
+      renderLibrary();
+    };
+
+    row.append(button,remove);
+    container.appendChild(row);
+  });
+}
+
+renderVideos();
+</script>
+
+</body>
+</html>
+
