@@ -1277,6 +1277,582 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<style>
+#watchPage {
+  max-width: 1250px;
+  margin: auto;
+}
+
+.watch-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  gap: 20px;
+}
+
+.watch-player {
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 12px;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  color: #ffd36a;
+}
+
+.watch-player video {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+#watchTitle {
+  color: #ffd36a;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.watch-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+
+.watch-channel img {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.watch-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 15px 0;
+}
+
+.watch-actions button {
+  border: 1px solid #344c68;
+}
+
+.watch-description {
+  background: #10243d;
+  border: 1px solid #344c68;
+  border-radius: 10px;
+  padding: 16px;
+  line-height: 1.6;
+  margin: 15px 0;
+}
+
+.watch-back {
+  margin-bottom: 15px;
+}
+
+#recommendedVideos {
+  display: grid;
+  gap: 14px;
+}
+
+#recommendedVideos .video-card {
+  width: 100%;
+}
+
+.watch-comments {
+  background: #10243d;
+  border: 1px solid #344c68;
+  border-radius: 10px;
+  padding: 18px;
+  margin: 20px 0;
+}
+
+.watch-comments h3 {
+  color: #ffd36a;
+}
+
+@media (max-width: 800px) {
+  .watch-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #watchTitle {
+    font-size: 20px;
+  }
+
+  .watch-actions button {
+    flex: 1 1 auto;
+  }
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  videos.forEach(video => {
+    if (video.title === "River") {
+      video.id = "river-001";
+    }
+  });
+
+  const watchPage = document.createElement("section");
+
+  watchPage.id = "watchPage";
+  watchPage.className = "hidden";
+
+  watchPage.innerHTML = `
+    <button class="watch-back"
+      onclick="showPage('homePage')">
+      ← Back to Media
+    </button>
+
+    <div class="watch-layout">
+
+      <div>
+
+        <div class="watch-player">
+
+          <video id="watchPlayer"
+            controls
+            playsinline
+            preload="metadata"
+            class="hidden">
+          </video>
+
+          <div id="watchMessage">
+            Video coming soon
+          </div>
+
+        </div>
+
+        <h2 id="watchTitle"></h2>
+
+        <div class="watch-channel">
+
+          <img src="bereans-logo.png"
+            alt="Bereans Shield">
+
+          <strong id="watchChannel"></strong>
+
+          <button id="subscribeButton"
+            class="gold-button"
+            onclick="toggleSubscription()">
+            Subscribe
+          </button>
+
+        </div>
+
+        <div class="watch-actions">
+
+          <button id="likeButton"
+            onclick="toggleVideoLike()">
+            ♡ Like
+          </button>
+
+          <button onclick="shareCurrentVideo()">
+            Share
+          </button>
+
+          <button onclick="saveVideo()">
+            Watch Later
+          </button>
+
+        </div>
+
+        <div class="watch-description">
+          <strong>About this video</strong>
+          <p id="watchDescription"></p>
+          <p id="watchCategory"></p>
+        </div>
+
+        <div class="watch-comments">
+
+          <h3>Comments</h3>
+
+          <p>Comments are reserved for verified
+            church members of Bereans Shield.</p>
+
+          <button class="gold-button"
+            onclick="showPage('accountPage')">
+            Sign In or Register
+          </button>
+
+        </div>
+
+      </div>
+
+      <aside>
+        <h3 style="color:#ffd36a;">
+          Recommended Videos
+        </h3>
+        <div id="recommendedVideos"></div>
+      </aside>
+
+    </div>
+  `;
+
+  document.querySelector("main")
+    .insertBefore(
+      watchPage,
+      document.querySelector("main footer")
+    );
+
+  const player =
+    document.getElementById("watchPlayer");
+
+  const message =
+    document.getElementById("watchMessage");
+
+  function readList(key) {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem(key) || "[]"
+      );
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeList(key, data) {
+    try {
+      localStorage.setItem(
+        key, JSON.stringify(data)
+      );
+      return true;
+    } catch {
+      alert("Unable to save your preference.");
+      return false;
+    }
+  }
+
+  // Preserve River's previously saved entry.
+
+  const saved = readList("bereansWatchLaterV2");
+
+  if (saved.includes("River")) {
+    writeList(
+      "bereansWatchLaterV2",
+      [...new Set(saved.map(id =>
+        id === "River" ? "river-001" : id
+      ))]
+    );
+  }
+
+  const originalShowPage = window.showPage;
+
+  window.showPage = function(page) {
+
+    if (page !== "watchPage") {
+      player.pause();
+      player.removeAttribute("src");
+      player.load();
+
+      if (new URL(location.href)
+          .searchParams.has("watch")) {
+
+        const url = new URL(location.href);
+        url.searchParams.delete("watch");
+
+        history.replaceState(null, "", url);
+      }
+    }
+
+    originalShowPage(page);
+  };
+
+  function updateButtons() {
+
+    if (currentVideo === null) return;
+
+    const video = videos[currentVideo];
+
+    const liked = readList(
+      "bereansVideoLikes"
+    ).includes(video.id);
+
+    const subscribed = readList(
+      "bereansSubscriptions"
+    ).includes(video.channel);
+
+    document.getElementById("likeButton")
+      .textContent = liked
+        ? "♥ Liked" : "♡ Like";
+
+    document.getElementById("subscribeButton")
+      .textContent = subscribed
+        ? "Subscribed ✓" : "Subscribe";
+  }
+
+  window.toggleVideoLike = function() {
+
+    if (currentVideo === null) return;
+
+    const id = videos[currentVideo].id;
+    let likes = readList("bereansVideoLikes");
+
+    likes = likes.includes(id)
+      ? likes.filter(item => item !== id)
+      : [...likes, id];
+
+    writeList("bereansVideoLikes", likes);
+    updateButtons();
+  };
+
+  window.toggleSubscription = function() {
+
+    if (currentVideo === null) return;
+
+    const channel = videos[currentVideo].channel;
+
+    let subscriptions =
+      readList("bereansSubscriptions");
+
+    subscriptions =
+      subscriptions.includes(channel)
+        ? subscriptions.filter(
+            item => item !== channel
+          )
+        : [...subscriptions, channel];
+
+    writeList(
+      "bereansSubscriptions",
+      subscriptions
+    );
+
+    updateButtons();
+  };
+
+  window.shareCurrentVideo = async function() {
+
+    if (currentVideo === null) return;
+
+    const video = videos[currentVideo];
+
+    const url = new URL(location.href);
+
+    url.searchParams.set("watch", video.id);
+
+    try {
+
+      if (navigator.share) {
+
+        await navigator.share({
+          title: video.title,
+          text: "Watch on Bereans Shield Media",
+          url: url.href
+        });
+
+      } else {
+
+        await navigator.clipboard.writeText(
+          url.href
+        );
+
+        alert("Video link copied.");
+
+      }
+
+    } catch (error) {
+
+      if (error.name !== "AbortError") {
+        prompt("Copy this video link:", url.href);
+      }
+
+    }
+  };
+
+  function renderRecommended(index) {
+
+    const container =
+      document.getElementById("recommendedVideos");
+
+    container.innerHTML = "";
+
+    const recommendations = videos
+      .map((video, i) => ({video, i}))
+      .filter(item => item.i !== index)
+      .sort((a, b) =>
+        Number(Boolean(b.video.src)) -
+        Number(Boolean(a.video.src))
+      )
+      .slice(0, 6);
+
+    recommendations.forEach(({video, i}) => {
+
+      const card = document.createElement("div");
+      card.className = "video-card";
+      card.tabIndex = 0;
+      card.setAttribute("role", "button");
+
+      const thumbnail =
+        document.createElement("div");
+
+      thumbnail.className = "thumbnail";
+
+      if (video.thumbnail) {
+
+        const image = document.createElement("img");
+        image.src = video.thumbnail;
+        image.alt = video.title;
+        image.loading = "lazy";
+
+        thumbnail.appendChild(image);
+
+      } else {
+
+        thumbnail.textContent = video.icon || "▶";
+
+        const status = document.createElement("span");
+
+        status.textContent = video.src
+          ? "Watch Now" : "Coming Soon";
+
+        thumbnail.appendChild(status);
+      }
+
+      if (video.duration) {
+
+        const duration = document.createElement("div");
+
+        duration.className = "video-duration";
+        duration.textContent = video.duration;
+
+        thumbnail.appendChild(duration);
+      }
+
+      const info = document.createElement("div");
+      info.className = "video-info";
+
+      const title = document.createElement("h3");
+      title.textContent = video.title;
+
+      const channel = document.createElement("p");
+      channel.textContent = video.channel;
+
+      info.append(title, channel);
+      card.append(thumbnail, info);
+
+      card.onclick = () => openVideo(i);
+
+      card.onkeydown = event => {
+        if (event.key === "Enter" ||
+            event.key === " ") {
+          event.preventDefault();
+          openVideo(i);
+        }
+      };
+
+      container.appendChild(card);
+    });
+  }
+
+  window.openVideo = function(index) {
+
+    const video = videos[index];
+
+    if (!video) return;
+
+    currentVideo = index;
+
+    player.pause();
+    player.removeAttribute("src");
+    player.removeAttribute("poster");
+    player.load();
+
+    document.getElementById("watchTitle")
+      .textContent = video.title;
+
+    document.getElementById("watchChannel")
+      .textContent = video.channel;
+
+    document.getElementById("watchDescription")
+      .textContent = video.src
+        ? video.description || "Watch with Discernment."
+        : "This video is coming soon.";
+
+    document.getElementById("watchCategory")
+      .textContent = "Category: " + video.category;
+
+    if (video.thumbnail) {
+      player.poster = video.thumbnail;
+    }
+
+    if (video.src) {
+
+      player.classList.remove("hidden");
+      message.classList.add("hidden");
+      player.src = video.src;
+
+    } else {
+
+      player.classList.add("hidden");
+      message.classList.remove("hidden");
+      message.textContent = "Video coming soon";
+
+    }
+
+    showPage("watchPage");
+
+    const url = new URL(location.href);
+    url.searchParams.set("watch", video.id);
+
+    history.pushState(null, "", url);
+
+    updateButtons();
+    renderRecommended(index);
+  };
+
+  player.addEventListener("error", function() {
+
+    if (!player.hasAttribute("src")) return;
+
+    player.classList.add("hidden");
+    message.classList.remove("hidden");
+
+    message.textContent =
+      "Video temporarily unavailable.";
+
+  });
+
+  function openFromLink() {
+
+    const id = new URL(location.href)
+      .searchParams.get("watch");
+
+    if (!id) {
+      showPage("homePage");
+      return;
+    }
+
+    const index = videos.findIndex(
+      video => video.id === id
+    );
+
+    if (index !== -1) {
+
+      const previousUrl = location.href;
+
+      openVideo(index);
+
+      history.replaceState(
+        null, "", previousUrl
+      );
+
+    } else {
+      showPage("homePage");
+    }
+  }
+
+  window.addEventListener("popstate", openFromLink);
+
+  if (new URL(location.href)
+      .searchParams.has("watch")) {
+    openFromLink();
+  }
+
+});
+</script>
+
 </body>
 </html>
 
