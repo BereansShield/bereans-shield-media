@@ -2150,6 +2150,74 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<style>
+.hero {
+  position: relative;
+  min-height: 230px;
+  padding: 25px 18px;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(7,21,37,0.96) 0%,
+      rgba(7,21,37,0.65) 48%,
+      rgba(7,21,37,0.05) 100%
+    ),
+    url("cross-banner.png") center right / cover no-repeat !important;
+  border: 1px solid #8c713b;
+  border-radius: 12px;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.hero h1,
+.hero h2 {
+  font-family: Georgia, serif;
+  font-size: clamp(26px, 5vw, 46px);
+  color: #ffd36a !important;
+  line-height: 1.15;
+  max-width: 65%;
+  text-shadow: 0 2px 8px #000;
+}
+
+.hero p {
+  color: #e9e2d2 !important;
+  max-width: 60%;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.hero-scripture {
+  color: #ffd36a;
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 12px;
+  max-width: 60%;
+  margin-top: 14px;
+  line-height: 1.5;
+}
+</style>
+
+<script>
+(() => {
+  const hero = document.querySelector(".hero");
+  if (!hero) return;
+
+  const heading = hero.querySelector("h1, h2");
+
+  if (heading) {
+    heading.textContent = "Watch with Discernment";
+  }
+
+  if (!hero.querySelector(".hero-scripture")) {
+    const scripture = document.createElement("div");
+    scripture.className = "hero-scripture";
+    scripture.textContent =
+      '"Prove all things; hold fast that which is good." — 1 Thessalonians 5:21 KJV';
+    hero.appendChild(scripture);
+  }
+})();
+</script>
+
 </body>
 </html>
 
