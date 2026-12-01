@@ -2410,6 +2410,35 @@ main h2:not(.hero h2) {
 }
 </style>
 
+<style>
+.video-grid {
+  align-items: stretch !important;
+}
+
+.video-grid .video-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-grid .thumbnail {
+  flex-shrink: 0;
+}
+
+.video-grid .video-info {
+  flex: 1;
+}
+
+.video-grid .video-info h3 {
+  min-height: 2.6em;
+}
+
+/* Prevent navigation from covering
+   content at the bottom of the page */
+body {
+  padding-bottom: 110px !important;
+}
+</style>
+
 </body>
 </html>
 
