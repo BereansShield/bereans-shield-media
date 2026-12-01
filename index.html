@@ -2256,6 +2256,56 @@ document.addEventListener("DOMContentLoaded", function () {
 }
 </style>
 
+<style>
+.video-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+}
+
+.video-card {
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: hidden;
+  border: 1px solid #756039 !important;
+  border-radius: 10px !important;
+  background: linear-gradient(
+    145deg, #142b40, #071525
+  ) !important;
+  box-sizing: border-box;
+}
+
+.video-card img {
+  width: 100% !important;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.video-card h3 {
+  font-size: 14px !important;
+  color: #ffd36a !important;
+  line-height: 1.3;
+}
+
+.video-card p {
+  font-size: 11px !important;
+  line-height: 1.4;
+}
+
+@media (min-width: 768px) {
+  .video-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .video-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+</style>
+
 </body>
 </html>
 
