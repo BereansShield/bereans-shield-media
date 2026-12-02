@@ -2622,6 +2622,229 @@ body {
 }
 </style>
 
+<style>
+.channel-card {
+  background: linear-gradient(
+    145deg, #142b40, #071525
+  );
+  border: 1px solid #756039;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+
+.channel-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.channel-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  border: 1px solid #d8a63d;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.channel-card h3 {
+  color: #ffd36a;
+  font-size: 17px;
+  margin: 0 0 5px;
+}
+
+.channel-card p {
+  color: #aabbd0;
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 10px 0;
+}
+
+.channel-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.channel-actions button {
+  flex: 1;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.channel-actions .view-channel {
+  background: linear-gradient(
+    #19354d, #081421
+  );
+  color: #ffd36a;
+  border: 1px solid #8c713b;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const descriptions = {
+    "Bereans Shield Studios":
+      "Original Christian films and biblical productions.",
+
+    "Independent Baptist Ministries":
+      "Biblical preaching and teaching.",
+
+    "Hymns of the Faith":
+      "Traditional hymns and sacred music.",
+
+    "Bereans Shield Bible Study":
+      "Studying the Word of God using the King James Bible.",
+
+    "Christian Testimonies":
+      "Testimonies of God's grace and faithfulness.",
+
+    "Missionary Ministries":
+      "Sharing the Gospel throughout the world.",
+
+    "Children's Bible Lessons":
+      "Biblical teaching for children and families."
+  };
+
+  function getSubscriptions() {
+    try {
+      const data = JSON.parse(
+        localStorage.getItem(
+          "bereansSubscriptions"
+        ) || "[]"
+      );
+
+      return Array.isArray(data) ? data : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function renderChannels() {
+
+    const page =
+      document.getElementById("channelsPage");
+
+    page.innerHTML = "<h2>Ministry Channels</h2>";
+
+    const channels = [...new Set(
+      videos.map(video => video.channel)
+    )];
+
+    const subscriptions = getSubscriptions();
+
+    channels.sort((a,b) =>
+      Number(subscriptions.includes(b)) -
+      Number(subscriptions.includes(a))
+    );
+
+    channels.forEach(name => {
+
+      const listings = videos.filter(
+        video => video.channel === name
+      );
+
+      const published = listings.filter(
+        video => video.src
+      ).length;
+
+      const card = document.createElement("div");
+      card.className = "channel-card";
+
+      card.innerHTML = `
+        <div class="channel-header">
+          <img class="channel-avatar"
+            src="bereans-logo.png"
+            alt="Bereans Shield">
+          <div>
+            <h3></h3>
+            <p>${published} published videos</p>
+          </div>
+        </div>
+
+        <p class="channel-description"></p>
+
+        <div class="channel-actions">
+          <button class="gold-button"></button>
+          <button class="view-channel">
+            View Channel
+          </button>
+        </div>
+      `;
+
+      card.querySelector("h3").textContent = name;
+
+      card.querySelector(".channel-description")
+        .textContent = descriptions[name] || "";
+
+      const subscribe =
+        card.querySelector(".gold-button");
+
+      subscribe.textContent =
+        subscriptions.includes(name)
+        ? "Subscribed ✓" : "Subscribe";
+
+      subscribe.onclick = () => {
+
+        let saved = getSubscriptions();
+
+        saved = saved.includes(name)
+          ? saved.filter(item => item !== name)
+          : [...saved, name];
+
+        try {
+          localStorage.setItem(
+            "bereansSubscriptions",
+            JSON.stringify(saved)
+          );
+
+          renderChannels();
+        } catch {
+          alert("Unable to save subscription.");
+        }
+      };
+
+      card.querySelector(".view-channel")
+        .onclick = () => {
+
+          selectedCategory = "All";
+
+          document.querySelectorAll(
+            ".categories button"
+          ).forEach((button,index) =>
+            button.classList.toggle(
+              "active", index === 0
+            )
+          );
+
+          document.getElementById("searchInput")
+            .value = name;
+
+          showPage("homePage");
+          renderVideos();
+        };
+
+      page.appendChild(card);
+    });
+  }
+
+  const previousShowPage = window.showPage;
+
+  window.showPage = function(page) {
+    previousShowPage(page);
+
+    if (page === "channelsPage") {
+      renderChannels();
+    }
+  };
+
+  renderChannels();
+
+});
+</script>
+
 </body>
 </html>
 
