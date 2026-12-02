@@ -2447,6 +2447,110 @@ body {
 }
 </style>
 
+<style>
+/* Premium video player */
+.watch-player {
+  border: 1px solid #a88b48;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px #0008;
+}
+
+/* Back to Media button */
+#watchPage .watch-back {
+  background: linear-gradient(
+    #19354d, #081421
+  );
+  border: 1px solid #a88b48;
+  color: #ffd36a;
+  border-radius: 8px;
+}
+
+/* Video title */
+#watchTitle {
+  font-family: Georgia, serif;
+  font-size: 25px;
+  margin: 16px 0;
+}
+
+/* Channel information */
+.watch-channel {
+  padding: 12px 0;
+  gap: 10px;
+  border-top: 1px solid #ffffff18;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.watch-channel img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #d8a63d;
+}
+
+.watch-channel strong {
+  flex: 1;
+  font-size: 14px;
+}
+
+#subscribeButton {
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Video action buttons */
+.watch-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.watch-actions button {
+  flex: 1;
+  background: linear-gradient(
+    #19354d, #081421
+  );
+  border: 1px solid #8c713b;
+  border-radius: 20px;
+  color: #ffd36a;
+  font-size: 12px;
+  padding: 12px 6px;
+}
+
+/* Description and comments */
+.watch-description,
+.watch-comments {
+  background: linear-gradient(
+    145deg, #142b40, #071525
+  );
+  border: 1px solid #756039;
+  border-radius: 10px;
+}
+
+.watch-description strong,
+.watch-comments h3 {
+  color: #ffd36a;
+  font-family: Georgia, serif;
+}
+
+/* Recommended videos */
+#recommendedVideos {
+  grid-template-columns:
+    repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+#watchPage aside > h3 {
+  font-family: Georgia, serif;
+  font-size: 22px;
+  color: #ffd36a;
+}
+
+@media (min-width: 801px) {
+  #recommendedVideos {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
 </body>
 </html>
 
