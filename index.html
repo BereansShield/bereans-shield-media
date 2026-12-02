@@ -2551,6 +2551,41 @@ body {
 }
 </style>
 
+<style>
+.watch-player {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0 !important;
+  overflow: hidden;
+  background: #030910;
+}
+
+.watch-player video {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain !important;
+  display: block;
+}
+
+.watch-player video.hidden {
+  display: none !important;
+}
+
+#watchMessage {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 15px;
+}
+</style>
+
 </body>
 </html>
 
