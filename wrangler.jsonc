@@ -1,1 +1,17 @@
-
+{
+  "name": "bereans-shield-media",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "bereans-shield-core",
+      "database_id": "9d71fbe9-1e6b-4d7b-9d41-4188290e8be6"
+    }
+  ]
+}
