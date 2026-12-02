@@ -10,6 +10,23 @@ export default {
       });
     }
 
+    if (url.pathname === "/api/database") {
+      try {
+        await env.DB.prepare("SELECT 1").first();
+
+        return Response.json({
+          service: "Bereans Shield Core",
+          database: "connected",
+          status: "success"
+        });
+      } catch {
+        return Response.json({
+          database: "unavailable",
+          status: "error"
+        }, { status: 503 });
+      }
+    }
+
     if (url.pathname.startsWith("/api/")) {
       return Response.json(
         { error: "Endpoint not found" },
