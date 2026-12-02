@@ -3651,6 +3651,435 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+  <style>
+.about-banner {
+  padding: 28px 18px;
+  text-align: center;
+  background: linear-gradient(
+    145deg, #19354d, #071525
+  );
+  border: 1px solid #8c713b;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.about-logo {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+}
+
+.about-banner h2 {
+  font-family: Georgia, serif;
+  color: #ffd36a;
+  font-size: 26px;
+  margin: 15px 0;
+}
+
+.about-tagline {
+  color: #ffd36a;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.about-banner p {
+  line-height: 1.7;
+  color: #dce8f5;
+  font-size: 14px;
+}
+
+.about-scripture {
+  font-family: Georgia, serif;
+  font-style: italic;
+  color: #ffd36a !important;
+}
+
+.about-card {
+  background: linear-gradient(
+    145deg, #142b40, #071525
+  );
+  border: 1px solid #756039;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.about-card h3 {
+  font-family: Georgia, serif;
+  font-size: 21px;
+  color: #ffd36a;
+  margin: 0 0 15px;
+}
+
+.about-card p,
+.about-card li {
+  color: #dce8f5;
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.about-card ul {
+  padding-left: 20px;
+}
+
+.about-card li {
+  margin-bottom: 8px;
+}
+
+.about-card li::marker {
+  color: #ffd36a;
+}
+
+.about-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 15px 0;
+}
+
+.about-step-number {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(
+    #fff0ad, #bd801b
+  );
+  color: #030910;
+  font-weight: bold;
+}
+
+.about-step strong {
+  color: #ffd36a;
+}
+
+.about-step p {
+  margin: 5px 0;
+}
+
+.about-back {
+  color: #ffd36a !important;
+  border: 1px solid #756039;
+  background: linear-gradient(
+    #19354d, #081421
+  ) !important;
+  margin-bottom: 15px;
+}
+
+.about-closing {
+  text-align: center;
+  padding: 20px 10px;
+  color: #ffd36a;
+  font-family: Georgia, serif;
+  line-height: 1.7;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const page = document.getElementById("aboutPage");
+
+  if (!page) return;
+
+  page.innerHTML = `
+
+    <button class="about-back"
+      onclick="showPage('accountPage')">
+      ← Back to Account
+    </button>
+
+    <div class="about-banner">
+
+      <img class="about-logo"
+        src="bereans-logo.png"
+        alt="Bereans Shield">
+
+      <h2>About Bereans Shield Media</h2>
+
+      <div class="about-tagline">
+        FAITH • TRUTH • PROTECTION
+      </div>
+
+      <p>
+        A Christian media platform dedicated
+        to glorifying God, proclaiming biblical
+        truth and encouraging believers to
+        watch with discernment.
+      </p>
+
+      <p class="about-scripture">
+        "Prove all things; hold fast that
+        which is good."
+      </p>
+
+      <p>1 Thessalonians 5:21 KJV</p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Our Mission</h3>
+
+      <p>
+        Bereans Shield Media exists to provide
+        a Christ-centered environment for
+        biblical teaching, preaching, sacred
+        music, testimonies, missions and
+        Christian films.
+      </p>
+
+      <p>
+        Our purpose is to encourage spiritual
+        growth while promoting discernment
+        in the media we consume.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>What We Believe</h3>
+
+      <p>
+        Bereans Shield Media is founded upon
+        Independent Fundamental Baptist
+        biblical principles.
+      </p>
+
+      <ul>
+        <li>The authority of the Word of God.</li>
+        <li>Salvation by grace through faith
+          in Jesus Christ.</li>
+        <li>The death, burial and resurrection
+          of Jesus Christ.</li>
+        <li>The importance of the local church.</li>
+        <li>Christian holiness and biblical
+          separation.</li>
+        <li>The responsibility to proclaim
+          the Gospel.</li>
+      </ul>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Scriptural Foundation</h3>
+
+      <p>
+        The King James Version Bible is the
+        exclusive English Scripture standard
+        for Bereans Shield Media.
+      </p>
+
+      <p class="about-scripture">
+        "Sanctify them through thy truth:
+        thy word is truth."
+      </p>
+
+      <p>John 17:17 KJV</p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Media Standards</h3>
+
+      <p>
+        Content must be consistent with our
+        biblical and doctrinal standards.
+      </p>
+
+      <ul>
+        <li>Biblically sound preaching and teaching.</li>
+        <li>Traditional hymns and approved
+          sacred music.</li>
+        <li>Christian testimonies and missions.</li>
+        <li>Approved Christian films and
+          family programming.</li>
+        <li>Respect for copyright and
+          intellectual property.</li>
+        <li>No pornography, gambling promotions,
+          profanity or graphic violence.</li>
+        <li>No promotion of alcohol or
+          recreational drug use.</li>
+      </ul>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Membership Standards</h3>
+
+      <p>
+        Approved public ministry content is
+        available to everyone.
+      </p>
+
+      <p>
+        The following privileges are reserved
+        for verified church members:
+      </p>
+
+      <ul>
+        <li>Posting comments.</li>
+        <li>Creating ministry channels.</li>
+        <li>Submitting videos for review.</li>
+        <li>Accessing member-only creator tools.</li>
+      </ul>
+
+      <p>
+        Membership verification and account
+        approval will be administered through
+        the shared Bereans Shield account system.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Governance and Oversight</h3>
+
+      <p>
+        Bereans Shield Media is designed to
+        operate under established biblical
+        standards and authorized administration.
+      </p>
+
+      <p>
+        The planned advisory board will include
+        pastors and Bible teachers who provide
+        doctrinal guidance and participate
+        in governance decisions.
+      </p>
+
+      <p>
+        Administrative oversight will support
+        doctrinal consistency, accountability
+        and responsible content management.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Content Approval Process</h3>
+
+      <div class="about-step">
+        <span class="about-step-number">1</span>
+        <div>
+          <strong>Membership Verification</strong>
+          <p>Confirm eligibility to submit content.</p>
+        </div>
+      </div>
+
+      <div class="about-step">
+        <span class="about-step-number">2</span>
+        <div>
+          <strong>Content Submission</strong>
+          <p>Submit videos through Creator Studio.</p>
+        </div>
+      </div>
+
+      <div class="about-step">
+        <span class="about-step-number">3</span>
+        <div>
+          <strong>Doctrinal Review</strong>
+          <p>Review biblical accuracy and
+            doctrinal consistency.</p>
+        </div>
+      </div>
+
+      <div class="about-step">
+        <span class="about-step-number">4</span>
+        <div>
+          <strong>Content and Copyright Review</strong>
+          <p>Review suitability, safety and
+            distribution permissions.</p>
+        </div>
+      </div>
+
+      <div class="about-step">
+        <span class="about-step-number">5</span>
+        <div>
+          <strong>Administrative Approval</strong>
+          <p>Authorize approved content for
+            publication.</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Privacy and Safety</h3>
+
+      <p>
+        Bereans Shield Media is committed to
+        protecting personal information and
+        providing a responsibly moderated
+        Christian media environment.
+      </p>
+
+      <p>
+        Account security, membership verification,
+        private submission storage and moderation
+        systems are currently under development.
+      </p>
+
+      <p>
+        Library preferences are presently stored
+        locally on your device.
+      </p>
+
+    </div>
+
+    <div class="about-card">
+
+      <h3>Bereans Shield Entertainment</h3>
+
+      <p>
+        Our planned entertainment service will
+        provide approved Christian entertainment
+        to public subscribers.
+      </p>
+
+      <p>
+        <strong style="color:#ffd36a">
+          $7.99 per month
+        </strong>
+      </p>
+
+      <p>Coming Soon</p>
+
+      <p>
+        Free approved ministry content will
+        remain separate from the paid
+        entertainment service.
+      </p>
+
+    </div>
+
+    <div class="about-closing">
+
+      <img class="about-logo"
+        src="bereans-logo.png"
+        alt="Bereans Shield">
+
+      <h3>Watch with Discernment</h3>
+
+      <p>Faith • Truth • Protection</p>
+
+      <p>Bereans Shield Media</p>
+
+    </div>
+
+  `;
+
+});
+</script>
   
 </body>
 </html>
