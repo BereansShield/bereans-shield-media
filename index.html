@@ -2844,7 +2844,405 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+<style>
+#libraryPage .library-tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 8px 0 18px;
+}
 
+.library-tabs button {
+  white-space: nowrap;
+  border: 1px solid #8c713b;
+  border-radius: 20px;
+  background: linear-gradient(#19354d,#081421);
+  color: #ffd36a;
+}
+
+.library-tabs button.active {
+  background: linear-gradient(#fff0ad,#bd801b);
+  color: #030910;
+}
+
+.library-empty {
+  padding: 25px 15px;
+  text-align: center;
+  color: #aabbd0;
+  border: 1px solid #756039;
+  border-radius: 12px;
+  background: #10243d;
+}
+
+.library-card {
+  overflow: hidden;
+  border: 1px solid #756039;
+  border-radius: 10px;
+  background: #10243d;
+}
+
+.library-card img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+  cursor: pointer;
+}
+
+.library-details {
+  padding: 12px;
+}
+
+.library-details h3 {
+  color: #ffd36a;
+  font-size: 14px;
+  margin: 0 0 10px;
+  cursor: pointer;
+}
+
+.library-details p {
+  color: #aabbd0;
+  font-size: 12px;
+}
+
+.library-details button {
+  width: 100%;
+  color: #ffd36a;
+  border: 1px solid #756039;
+}
+
+.library-progress {
+  height: 4px;
+  background: #344c68;
+}
+
+.library-progress div {
+  height: 100%;
+  background: #ffd36a;
+}
+
+.library-channel {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  padding: 15px;
+  background: #10243d;
+  border: 1px solid #756039;
+  border-radius: 12px;
+}
+
+.library-channel img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+
+.library-channel strong {
+  color: #ffd36a;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const page = document.getElementById("libraryPage");
+  const player = document.getElementById("watchPlayer");
+
+  if (!page || !player) return;
+
+  let activeTab = "later";
+  let resumeId = null;
+
+  function read(key, fallback) {
+    try {
+      return JSON.parse(localStorage.getItem(key)) || fallback;
+    } catch {
+      return fallback;
+    }
+  }
+
+  function write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  page.innerHTML = `
+    <h2>My Library</h2>
+
+    <div class="library-tabs">
+      <button data-tab="later">Watch Later</button>
+      <button data-tab="continue">Continue Watching</button>
+      <button data-tab="history">History</button>
+      <button data-tab="liked">Liked Videos</button>
+      <button data-tab="subscriptions">Subscriptions</button>
+    </div>
+
+    <h3 id="libraryHeading" style="color:#ffd36a"></h3>
+
+    <div id="libraryContent"></div>
+
+    <p style="color:#aabbd0;font-size:12px;margin-top:20px">
+      Your library is currently saved on this device.
+    </p>
+  `;
+
+  const tabs = page.querySelectorAll(".library-tabs button");
+
+  tabs.forEach(button => {
+    button.onclick = () => {
+      activeTab = button.dataset.tab;
+      renderLibrary();
+    };
+  });
+
+  window.renderLibrary = function () {
+
+    const content = document.getElementById("libraryContent");
+
+    const headings = {
+      later: "Watch Later",
+      continue: "Continue Watching",
+      history: "Watch History",
+      liked: "Liked Videos",
+      subscriptions: "My Subscriptions"
+    };
+
+    document.getElementById("libraryHeading").textContent =
+      headings[activeTab];
+
+    tabs.forEach(button => {
+      button.classList.toggle(
+        "active", button.dataset.tab === activeTab
+      );
+    });
+
+    content.innerHTML = "";
+    content.className = "";
+
+    function empty(message) {
+      const box = document.createElement("div");
+      box.className = "library-empty";
+      box.textContent = message;
+      content.appendChild(box);
+    }
+
+    if (activeTab === "subscriptions") {
+
+      const subscriptions = read("bereansSubscriptions", []);
+
+      if (!subscriptions.length) {
+        empty("You have not subscribed to any channels yet.");
+        return;
+      }
+
+      subscriptions.forEach(channel => {
+
+        const row = document.createElement("div");
+        row.className = "library-channel";
+
+        const image = document.createElement("img");
+        image.src = "bereans-logo.png";
+
+        const name = document.createElement("strong");
+        name.textContent = channel;
+
+        const button = document.createElement("button");
+        button.textContent = "Unsubscribe";
+
+        button.onclick = () => {
+          if (write("bereansSubscriptions",
+            subscriptions.filter(item => item !== channel))) {
+            renderLibrary();
+          }
+        };
+
+        row.append(image, name, button);
+        content.appendChild(row);
+      });
+
+      return;
+    }
+
+    const history = read("bereansWatchHistory", {});
+
+    const keys = {
+      later: "bereansWatchLaterV2",
+      liked: "bereansVideoLikes"
+    };
+
+    let ids = [];
+
+    if (keys[activeTab]) {
+      ids = read(keys[activeTab], []);
+    } else {
+      ids = Object.keys(history).sort(
+        (a,b) => history[b].updated - history[a].updated
+      );
+
+      if (activeTab === "continue") {
+        ids = ids.filter(id =>
+          history[id].position > 0 &&
+          !history[id].completed
+        );
+      }
+    }
+
+    const items = ids.map(id =>
+      videos.find(video => video.id === id)
+    ).filter(Boolean);
+
+    if (!items.length) {
+      empty("No videos in this section yet.");
+      return;
+    }
+
+    content.className = "video-grid";
+
+    items.forEach(video => {
+
+      const card = document.createElement("div");
+      card.className = "library-card";
+
+      const index = videos.indexOf(video);
+
+      function play() {
+        resumeId = activeTab === "continue"
+          ? video.id : null;
+        openVideo(index);
+      }
+
+      const image = document.createElement("img");
+      image.src = video.thumbnail || "bereans-logo.png";
+      image.alt = video.title;
+      image.onclick = play;
+
+      card.appendChild(image);
+
+      if (activeTab === "continue" && history[video.id]) {
+
+        const progress = document.createElement("div");
+        progress.className = "library-progress";
+
+        const bar = document.createElement("div");
+
+        bar.style.width = Math.min(100,
+          history[video.id].position /
+          history[video.id].duration * 100
+        ) + "%";
+
+        progress.appendChild(bar);
+        card.appendChild(progress);
+      }
+
+      const details = document.createElement("div");
+      details.className = "library-details";
+
+      const title = document.createElement("h3");
+      title.textContent = video.title;
+      title.onclick = play;
+
+      const channel = document.createElement("p");
+      channel.textContent = video.channel;
+
+      const button = document.createElement("button");
+      button.textContent = "Remove";
+
+      button.onclick = () => {
+
+        if (keys[activeTab]) {
+          const key = keys[activeTab];
+
+          write(key, read(key, []).filter(
+            id => id !== video.id
+          ));
+        } else {
+          const records = read("bereansWatchHistory", {});
+          delete records[video.id];
+          write("bereansWatchHistory", records);
+        }
+
+        renderLibrary();
+      };
+
+      details.append(title, channel, button);
+      card.appendChild(details);
+      content.appendChild(card);
+    });
+  };
+
+  let lastSaved = 0;
+
+  function recordProgress(completed) {
+
+    if (currentVideo === null ||
+        !player.hasAttribute("src") ||
+        !Number.isFinite(player.duration) ||
+        player.duration <= 0) return;
+
+    const video = videos[currentVideo];
+
+    if (!video || !video.src) return;
+
+    const history = read("bereansWatchHistory", {});
+
+    history[video.id] = {
+      position: player.currentTime,
+      duration: player.duration,
+      completed: completed || player.ended,
+      updated: Date.now()
+    };
+
+    write("bereansWatchHistory", history);
+  }
+
+  player.addEventListener("playing", () => {
+    recordProgress(false);
+  });
+
+  player.addEventListener("timeupdate", () => {
+    if (!player.paused && Date.now() - lastSaved > 2000) {
+      lastSaved = Date.now();
+      recordProgress(false);
+    }
+  });
+
+  player.addEventListener("pause", () => {
+    if (player.currentTime > 0) recordProgress(false);
+  });
+
+  player.addEventListener("ended", () => {
+    recordProgress(true);
+  });
+
+  player.addEventListener("loadedmetadata", () => {
+
+    if (currentVideo === null) return;
+
+    const video = videos[currentVideo];
+
+    if (resumeId !== video.id) return;
+
+    const history = read("bereansWatchHistory", {});
+    const record = history[video.id];
+
+    if (record && !record.completed) {
+      player.currentTime = Math.min(
+        record.position, player.duration
+      );
+    }
+
+    resumeId = null;
+  });
+
+  renderLibrary();
+
+});
+</script>
 </body>
 </html>
 
