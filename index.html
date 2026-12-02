@@ -3243,6 +3243,415 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+  <style>
+.account-profile {
+  text-align: center;
+  padding: 25px 18px;
+  background: linear-gradient(
+    145deg, #19354d, #071525
+  );
+  border: 1px solid #8c713b;
+  border-radius: 14px;
+  margin-bottom: 20px;
+}
+
+.account-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  border: 2px solid #ffd36a;
+  object-fit: contain;
+}
+
+.account-profile h2 {
+  color: #ffd36a;
+  margin-bottom: 8px;
+}
+
+.account-status {
+  display: inline-block;
+  padding: 7px 14px;
+  background: #071525;
+  border: 1px solid #756039;
+  border-radius: 20px;
+  color: #ffd36a;
+  font-size: 12px;
+}
+
+.account-profile p {
+  color: #aabbd0;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+.account-buttons {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.account-buttons button {
+  flex: 1;
+  border-radius: 20px;
+}
+
+.account-menu {
+  display: grid;
+  gap: 12px;
+}
+
+.account-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  padding: 18px 14px;
+  border: 1px solid #756039;
+  border-radius: 12px;
+  background: linear-gradient(
+    145deg, #142b40, #071525
+  ) !important;
+}
+
+.account-item-icon {
+  font-size: 25px;
+  color: #ffd36a;
+  width: 32px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.account-item-text {
+  flex: 1;
+}
+
+.account-item strong {
+  display: block;
+  color: #ffd36a;
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.account-item small {
+  display: block;
+  color: #aabbd0;
+  font-weight: normal;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.account-arrow {
+  color: #ffd36a;
+  font-size: 22px;
+}
+
+.account-section-title {
+  font-family: Georgia, serif;
+  color: #ffd36a;
+  margin: 25px 0 15px;
+}
+
+.account-notice {
+  background: #10243d;
+  border: 1px solid #756039;
+  border-radius: 12px;
+  padding: 20px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+.account-notice h3 {
+  color: #ffd36a;
+}
+
+.account-notice button {
+  margin-top: 12px;
+}
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const page = document.getElementById("accountPage");
+
+  if (!page) return;
+
+  page.innerHTML = `
+    <h2>My Account</h2>
+
+    <div class="account-profile">
+
+      <img class="account-avatar"
+        src="bereans-logo.png"
+        alt="Bereans Shield">
+
+      <h2>Welcome to Bereans Shield</h2>
+
+      <span class="account-status">
+        Public Visitor
+      </span>
+
+      <p>
+        Faith • Truth • Protection
+      </p>
+
+      <p>
+        Sign in to access your Bereans Shield
+        account and membership features
+        when available.
+      </p>
+
+      <div class="account-buttons">
+
+        <button class="gold-button"
+          onclick="accountFeature('signin')">
+          Sign In
+        </button>
+
+        <button
+          onclick="accountFeature('register')">
+          Register
+        </button>
+
+      </div>
+
+    </div>
+
+    <h3 class="account-section-title">
+      My Membership
+    </h3>
+
+    <div class="account-menu">
+
+      <button class="account-item"
+        onclick="accountFeature('profile')">
+
+        <span class="account-item-icon">♙</span>
+
+        <span class="account-item-text">
+          <strong>My Profile</strong>
+          <small>Manage your personal account</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+      <button class="account-item"
+        onclick="accountFeature('membership')">
+
+        <span class="account-item-icon">✝</span>
+
+        <span class="account-item-text">
+          <strong>Church Membership</strong>
+          <small>Church membership verification</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+      <button class="account-item"
+        onclick="showPage('libraryPage')">
+
+        <span class="account-item-icon">▤</span>
+
+        <span class="account-item-text">
+          <strong>My Library</strong>
+          <small>Saved videos and subscriptions</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+    </div>
+
+    <h3 class="account-section-title">
+      Creator Tools
+    </h3>
+
+    <div class="account-menu">
+
+      <button class="account-item"
+        onclick="accountFeature('channel')">
+
+        <span class="account-item-icon">▣</span>
+
+        <span class="account-item-text">
+          <strong>My Channel</strong>
+          <small>Verified church membership required</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+      <button class="account-item"
+        onclick="accountFeature('studio')">
+
+        <span class="account-item-icon">▶</span>
+
+        <span class="account-item-text">
+          <strong>Creator Studio</strong>
+          <small>Submit videos for doctrinal review</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+    </div>
+
+    <h3 class="account-section-title">
+      Services
+    </h3>
+
+    <div class="account-menu">
+
+      <button class="account-item"
+        onclick="accountFeature('entertainment')">
+
+        <span class="account-item-icon">★</span>
+
+        <span class="account-item-text">
+          <strong>Bereans Shield Entertainment</strong>
+          <small>$7.99 per month • Coming Soon</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+    </div>
+
+    <h3 class="account-section-title">
+      Settings and Information
+    </h3>
+
+    <div class="account-menu">
+
+      <button class="account-item"
+        onclick="accountFeature('settings')">
+
+        <span class="account-item-icon">⚙</span>
+
+        <span class="account-item-text">
+          <strong>Account Settings</strong>
+          <small>Privacy and account preferences</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+      <button class="account-item"
+        onclick="showPage('aboutPage')">
+
+        <span class="account-item-icon">ⓘ</span>
+
+        <span class="account-item-text">
+          <strong>About Bereans Shield</strong>
+          <small>Our mission and content standards</small>
+        </span>
+
+        <span class="account-arrow">›</span>
+
+      </button>
+
+    </div>
+
+    <div id="accountNotice"
+      class="account-notice hidden">
+    </div>
+
+  `;
+
+  const features = {
+
+    signin: [
+      "Sign In",
+      "The shared Bereans Shield account service is currently under development."
+    ],
+
+    register: [
+      "Register",
+      "Account registration will become available when the secure account service is connected."
+    ],
+
+    profile: [
+      "My Profile",
+      "Sign in will be required to manage your personal profile."
+    ],
+
+    membership: [
+      "Church Membership",
+      "Church membership must be verified before member-only features are available."
+    ],
+
+    channel: [
+      "My Channel",
+      "Channel creation is reserved for verified church members."
+    ],
+
+    studio: [
+      "Creator Studio",
+      "Verified church members will be able to submit videos. All submissions must receive doctrinal and content approval before publication."
+    ],
+
+    entertainment: [
+      "Bereans Shield Entertainment",
+      "Approved Christian entertainment will be available to the public for $7.99 per month. Coming soon."
+    ],
+
+    settings: [
+      "Account Settings",
+      "Account privacy and security settings will become available when the shared account service is connected."
+    ]
+
+  };
+
+  window.accountFeature = function(key) {
+
+    const feature = features[key];
+
+    if (!feature) return;
+
+    const notice = document.getElementById(
+      "accountNotice"
+    );
+
+    notice.innerHTML = "";
+
+    const title = document.createElement("h3");
+    title.textContent = feature[0];
+
+    const description = document.createElement("p");
+    description.textContent = feature[1];
+
+    const close = document.createElement("button");
+    close.className = "gold-button";
+    close.textContent = "Close";
+
+    close.onclick = () => {
+      notice.classList.add("hidden");
+    };
+
+    notice.append(title, description, close);
+
+    notice.classList.remove("hidden");
+
+    notice.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  };
+
+});
+</script>
+  
 </body>
 </html>
 
