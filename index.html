@@ -4098,6 +4098,6 @@ if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).catch(error => console.warn('Offline support unavailable', error)));
 }
 </script>
-</body>
+<style> #platformSwitcher button {   border-radius: 5px;   transition: background 0.2s ease, color 0.2s ease; }  #platformSwitcher button:not([aria-disabled="true"]):hover, #platformSwitcher button[aria-current="page"] {   background: #14263d !important;   color: #ffd36a !important; }  #platformSwitcher button:not([aria-disabled="true"]) {   cursor: pointer; }  #platformSwitcher button svg {   stroke: currentColor !important; }  #platformSwitcher button span {   color: inherit !important;   -webkit-text-fill-color: currentColor !important; } </style> </body>
 </html>
 
