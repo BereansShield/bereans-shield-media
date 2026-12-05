@@ -502,6 +502,9 @@ document.addEventListener(
 );
 </script>
 
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#071525">
+<link rel="apple-touch-icon" href="/icon-192.png">
 </head>
 
 <body>
@@ -658,7 +661,7 @@ document.addEventListener(
 </section>
 
 <footer>
-  Bereans Shield Media • Version 1.2
+  Bereans Shield Media • Version 1.3
   <p>Faith • Truth • Protection</p>
   <button onclick="showPage('aboutPage')">
     About Us
@@ -4090,6 +4093,11 @@ document.addEventListener("DOMContentLoaded", function () {
 <style id="platform-switcher-style">
 :root{--platform-height:52px} #platformSwitcher{position:fixed;top:var(--media-header-height,145px);left:0;z-index:999;display:grid;grid-template-columns:1fr 1.22fr .85fr .85fr .7fr 1.75fr;gap:1px;padding:3px 2px;background:linear-gradient(165deg,#fff0a0,#ffc542 50%,#c47a09);width:100%;margin:0;border-bottom:1px solid #a87925} #platformSwitcher button{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;margin:0;padding:5px 0;border:0;border-radius:5px;background:transparent;color:#14263d;font:600 clamp(8px,2.35vw,13px)/1.15 system-ui,sans-serif;white-space:nowrap;box-shadow:none;text-shadow:none;min-height:44px} #platformSwitcher button span{max-width:100%;color:inherit;background:none;-webkit-text-fill-color:currentColor} #platformSwitcher svg{width:18px;height:18px;flex:none} #platformSwitcher button[aria-current]{background:#14263d;color:#ffd36a} #platformSwitcher button:focus-visible{outline:2px solid #14263d;outline-offset:-2px} #platformSwitcher button[aria-disabled=true]{cursor:default}</style>
 <script src="platform-links.js"></script><script>(()=>{const bar=document.getElementById('platformSwitcher');const urls=window.BEREANS_PLATFORM_URLS||{};for(const b of bar.querySelectorAll('button')){const name=b.dataset.platform;let url;try{const u=new URL(urls[name]);if(u.protocol==='https:')url=u.href}catch(e){}if(url&&name!=='Media'){b.removeAttribute('aria-disabled');b.removeAttribute('title')}b.addEventListener('click',()=>{if(name==='Media'){showPage('homePage')}else if(url){location.assign(url)}else{alert(name+' — Coming Soon. Platform link not configured yet.')}})}})();</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('/sw.js', {updateViaCache:'none'}).catch(error => console.warn('Offline support unavailable', error)));
+}
+</script>
 </body>
 </html>
 
