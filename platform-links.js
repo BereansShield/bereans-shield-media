@@ -1,2 +1,9 @@
-// Set verified HTTPS platform URLs here. Empty values show Coming Soon.
-window.BEREANS_PLATFORM_URLS = {"Browser":"","Bible Study":"","Media":"","Social":"","Mail":"","Entertainment":""};
+// Platform destinations supplied by the project owner.
+window.BEREANS_PLATFORM_URLS = {
+  "Browser": "",
+  "Bible Study": "https://bereans-bible-study.sbwest4082.workers.dev/",
+  "Media": "https://bereans-shield-media.sbwest4082.workers.dev/",
+  "Social": "https://bereans-shield-social.sbwest4082.workers.dev/",
+  "Mail": "",
+  "Entertainment": ""
+};
